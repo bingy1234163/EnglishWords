@@ -342,6 +342,7 @@
       setTimeout(() => next(ctx, spellCard), 1300);
     }
     function onKey(e) {
+      if (e.ctrlKey || e.metaKey || e.altKey) return;
       if (/^[a-z]$/i.test(e.key)) tryLetter(e.key.toLowerCase());
     }
     tileEls.forEach((t) => t.addEventListener("click", () => tryLetter(t.textContent, t)));
