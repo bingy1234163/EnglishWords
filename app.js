@@ -192,7 +192,7 @@
     app.innerHTML = `
       <div class="panel">
         ${header(ctx)}
-        <div class="flash" id="flash">
+        <div class="flash" id="flash" tabindex="0" role="button" aria-label="Flip card">
           <div class="flash-inner">
             <div class="face front">
               <div class="pic">${w.pic}</div>
@@ -213,10 +213,18 @@
         </div>
       </div>`;
     const flash = document.getElementById("flash");
-    flash.addEventListener("click", (e) => {
-      if (e.target.closest(".speak")) return;
+    const flip = () => {
       flash.classList.toggle("flipped");
       if (flash.classList.contains("flipped")) speak(w.sentence);
+    };
+    flash.addEventListener("click", (e) => {
+      if (!e.target.closest(".speak")) flip();
+    });
+    flash.addEventListener("keydown", (e) => {
+      if (e.target === flash && (e.key === "Enter" || e.key === " ")) {
+        e.preventDefault();
+        flip();
+      }
     });
     app.querySelectorAll("[data-say]").forEach((b) =>
       b.addEventListener("click", () => speak(b.dataset.say === "word" ? w.word : w.sentence))
