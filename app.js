@@ -192,7 +192,7 @@
     app.innerHTML = `
       <div class="panel">
         ${header(ctx)}
-        <div class="flash" id="flash" tabindex="0" role="button" aria-label="Flip card">
+        <div class="flash" id="flash" tabindex="0" title="Press Enter to flip">
           <div class="flash-inner">
             <div class="face front">
               <div class="pic">${w.pic}</div>
