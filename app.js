@@ -25,7 +25,9 @@
     return { stars: 0, progress: {} };
   }
   function save() {
-    localStorage.setItem(STORE_KEY, JSON.stringify(state));
+    try {
+      localStorage.setItem(STORE_KEY, JSON.stringify(state));
+    } catch (_) {}
     renderStats();
   }
 
