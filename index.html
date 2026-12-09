@@ -13,12 +13,13 @@
     <div class="stats">
       <span title="Stars">⭐ <b id="stars">0</b></span>
       <span title="Words learned">🧠 <b id="learned">0</b></span>
+      <button id="autoread" class="toggle" aria-label="Auto-read" aria-pressed="true">Auto-read: On</button>
     </div>
   </header>
 
   <main id="app"></main>
 
-  <div id="toast" class="toast" hidden></div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
   <script src="words.js"></script>
   <script src="app.js"></script>
