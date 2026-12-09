@@ -455,6 +455,12 @@ await test("AC15 accessible names, live region and keyboard activation", async (
   await p.key("Tab", "Tab", 9);
   await p.key("Tab", "Tab", 9);
   eq(await p.eval(`[document.activeElement.tagName, getComputedStyle(document.activeElement).outlineStyle, parseFloat(getComputedStyle(document.activeElement).outlineWidth) >= 2]`), ["BUTTON", "solid", true], "visible focus ring");
+  await p.eval(`document.querySelector("[data-mode=quiz]").focus()`);
+  await p.key("Enter", "Enter", 13);
+  eq(await p.eval(`[document.activeElement.dataset.mode, [...document.querySelectorAll("[data-mode]")].map((b) => [b.dataset.mode, b.getAttribute("aria-pressed"), b.classList.contains("active")])]`),
+    ["quiz", [["learn", "false", false], ["quiz", "true", true], ["spell", "false", false]]], "selected mode card keeps focus");
+  await p.key("Tab", "Tab", 9);
+  eq(await p.eval(`document.activeElement.dataset.mode`), "spell", "Tab moves on from the selected mode");
   await p.close();
 });
 

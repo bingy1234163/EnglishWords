@@ -259,8 +259,15 @@
         }).join("")}
       </div>`;
     document.getElementById("daily").addEventListener("click", startDaily);
-    app.querySelectorAll("[data-mode]").forEach((b) =>
-      b.addEventListener("click", () => { mode = b.dataset.mode; home(); })
+    const modeButtons = app.querySelectorAll("[data-mode]");
+    modeButtons.forEach((b) =>
+      b.addEventListener("click", () => {
+        mode = b.dataset.mode;
+        modeButtons.forEach((x) => {
+          x.classList.toggle("active", x === b);
+          x.setAttribute("aria-pressed", x === b);
+        });
+      })
     );
     app.querySelectorAll("[data-cat]").forEach((b) =>
       b.addEventListener("click", () => start(b.dataset.cat))
