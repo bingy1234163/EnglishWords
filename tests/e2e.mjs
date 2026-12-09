@@ -446,6 +446,11 @@ await test("AC15 accessible names, live region and keyboard activation", async (
   eq(await p.eval(`__drv.screen()`), "learn", "Enter starts Daily Practice");
   eq(await p.eval(`document.getElementById("toast").textContent`), "Step 1 of 3: Learn", "stage announced");
   eq(await p.eval(`[...document.querySelectorAll(".speak")].every((b) => b.getAttribute("aria-label"))`), true, "icon buttons labelled");
+  const tabbable = `[...document.querySelectorAll("#flash .speak")].filter((b) => !b.closest("[inert]")).map((b) => b.dataset.say)`;
+  const word = await p.eval(`document.querySelector(".face.front .word").textContent`);
+  eq(await p.eval(tabbable), [word, word], "only the visible face's audio is focusable");
+  await p.eval(`document.getElementById("flash").click()`);
+  eq((await p.eval(tabbable)).every((t) => t !== word && t.includes(word)), true, "after flip only the sentence audio is focusable");
   await p.eval(`document.querySelector("[data-go=home]").click(); document.activeElement.blur()`);
   await p.key("Tab", "Tab", 9);
   await p.key("Tab", "Tab", 9);

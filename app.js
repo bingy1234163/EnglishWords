@@ -377,7 +377,7 @@
               ${sayBtns(w.word)}
               <div class="hint">Tap the card to see it in a sentence</div>
             </div>
-            <div class="face back">
+            <div class="face back" inert>
               <div class="pic" style="font-size:3.5rem">${w.pic}</div>
               <div class="sentence">${highlight(w.sentence, w.word)}</div>
               ${sayBtns(w.sentence)}
@@ -391,8 +391,10 @@
       </div>`;
     const flash = document.getElementById("flash");
     const flip = () => {
-      flash.classList.toggle("flipped");
-      if (flash.classList.contains("flipped")) autoSpeak(w.sentence);
+      const flipped = flash.classList.toggle("flipped");
+      flash.querySelector(".front").inert = flipped;
+      flash.querySelector(".back").inert = !flipped;
+      if (flipped) autoSpeak(w.sentence);
     };
     flash.addEventListener("click", (e) => {
       if (!e.target.closest(".speak")) flip();
