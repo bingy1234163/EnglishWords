@@ -517,6 +517,7 @@
         const ok = perfect && ctx.quizOk[w.word] === true;
         grade(w, ok);
         if (ok) ctx.correct++;
+        if (ctx.i === ctx.round.length - 1) completeDaily();
       } else {
         grade(w, perfect);
         if (perfect) ctx.correct++;
@@ -551,7 +552,6 @@
   // ---------- finish ----------
   function finish(ctx) {
     keyHandler = null;
-    if (ctx.daily) completeDaily();
     const total = ctx.daily ? ctx.words.length : ctx.round.length;
     const great = ctx.correct >= total * 0.8;
     const missed = [...ctx.missed].map((word) => ALL_WORDS.find((w) => w.word === word));

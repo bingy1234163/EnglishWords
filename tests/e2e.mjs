@@ -151,7 +151,7 @@ const DRIVER = `
     }
     const speakersOk = () => [...document.querySelectorAll(".speak:not(.slow)")].every((b) => b.nextElementSibling && b.nextElementSibling.matches(".speak.slow"))
       && document.querySelectorAll(".speak:not(.slow)").length === document.querySelectorAll(".speak.slow").length;
-    // policy: { learnAgain:[], quizWrong:[], spellWrong:[], hint:[], stopAfter: n, onScreen: fn-name }
+    // policy: { learnAgain:[], quizWrong:[], spellWrong:[], hint:[], stopAfter: n, leaveNow: bool (don't wait for the last answer's feedback), onScreen: fn-name }
     async function play(policy = {}) {
       const log = [];
       const has = (k, w) => (policy[k] || []).includes(w);
@@ -183,6 +183,7 @@ const DRIVER = `
           for (const c of w.word.slice(has("hint", w.word) ? 1 : 0)) press(c);
         }
         log.push(entry);
+        if (policy.leaveNow && log.length === policy.stopAfter) break;
         await changed(before);
       }
       return log;
@@ -353,6 +354,11 @@ await test("AC6 leaving mid-session changes neither streak nor ungraded words", 
   eq(changed, [log[6].word], "only the finished Spell word was graded");
   eq(await p.eval(`document.getElementById("daily").textContent.includes("done")`), false, "not done today");
   await p.close();
+  const q = await openPage({ storage: { stars: 0, progress, streak } });
+  await daily(q, { stopAfter: 12, leaveNow: true }); // Home during the last Spell answer's feedback
+  await q.eval(`document.querySelector("[data-go=home]").click()`);
+  eq((await q.eval(`__drv.store()`)).streak, { count: 3, lastDate: dayOffset(0) }, "all words graded -> streak credited");
+  await q.close();
 });
 
 await test("AC9 See words: statuses, Learned count matches card, Esc closes and restores focus", async () => {
